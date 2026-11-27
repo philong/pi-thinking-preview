@@ -1,4 +1,4 @@
-# @philong/pi-thinking-preview
+# @philongdo/pi-thinking-preview
 
 A [pi](https://github.com/earendil-works/pi) extension. When thinking blocks are hidden (`Ctrl+T` → "Thinking blocks: hidden"), each thinking run shows its **last two lines** instead of the single `Thinking...` label. The line before last is faded.
 

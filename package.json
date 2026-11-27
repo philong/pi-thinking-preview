@@ -1,5 +1,5 @@
 {
-  "name": "@philong/pi-thinking-preview",
+  "name": "@philongdo/pi-thinking-preview",
   "version": "0.1.0",
   "type": "module",
   "description": "pi extension: hidden thinking blocks show their last two lines (the one before last faded) instead of a single label.",
