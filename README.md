@@ -14,7 +14,7 @@ A [pi](https://github.com/earendil-works/pi) extension. When thinking blocks are
 ## Install
 
 ```bash
-pi install ./path/to/pi-thinking-preview      # or: pi -e ./path/to/pi-thinking-preview
+pi install git:github.com/philong/pi-thinking-preview
 ```
 
 ## How it works
