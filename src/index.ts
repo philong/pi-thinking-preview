@@ -61,7 +61,7 @@ let currentTheme: Theme | undefined;
 
 export default function thinkingPreview(pi: ExtensionAPI) {
 	pi.on("session_start", async (_event, ctx) => {
-		if (!ctx.hasUI) return;
+		if (ctx.mode !== "tui") return;
 		currentTheme = ctx.ui.theme;
 		install();
 	});
@@ -82,6 +82,7 @@ function install(): void {
 }
 
 function uninstall(): void {
+	currentTheme = undefined;
 	const proto = AssistantMessageComponent.prototype as unknown as PatchableProto;
 	const original = proto[ORIGINAL_KEY];
 	if (!original) return;
@@ -142,12 +143,14 @@ class ThinkingTail implements Component {
 	render(width: number): string[] {
 		if (this.cache?.width === width) return this.cache.lines;
 		const theme = currentTheme;
-		const innerWidth = Math.max(1, width - this.pad * 2);
-		const margin = " ".repeat(this.pad);
+		const pad = Math.min(this.pad, Math.max(0, Math.floor((width - 1) / 2)));
+		const innerWidth = Math.max(1, width - pad * 2);
+		const margin = " ".repeat(pad);
 
 		// Only the last few source lines can produce the last visual lines; wrapping just those
 		// keeps long streamed thoughts cheap to re-render on every delta.
 		const sourceLines = this.text
+			.replace(/\t/g, "   ")
 			.split("\n")
 			.map((line) => line.trimEnd())
 			.filter((line) => line.length > 0)
